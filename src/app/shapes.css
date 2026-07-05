@@ -1,0 +1,463 @@
+/* Animated Decorative Shapes */
+.shape-circle,
+.shape-plus {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.15;
+    will-change: transform;
+}
+
+/* Circle Shapes */
+.shape-circle {
+    border-radius: 50%;
+    border: 3px solid var(--accent-color);
+}
+
+.shape-circle.shape-1 {
+    width: 400px;
+    height: 400px;
+    top: -200px;
+    right: -100px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+    animation: float 20s ease-in-out infinite;
+}
+
+.shape-circle.shape-3 {
+    width: 500px;
+    height: 500px;
+    bottom: -250px;
+    left: -150px;
+    border-color: var(--peach-color);
+    animation: float 25s ease-in-out infinite reverse;
+}
+
+.shape-circle.shape-5 {
+    width: 350px;
+    height: 350px;
+    top: 50%;
+    right: -175px;
+    border-color: var(--accent-color);
+    animation: rotate-slow 30s linear infinite;
+}
+
+.shape-circle.shape-7 {
+    width: 450px;
+    height: 450px;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-color: var(--peach-color);
+    background: radial-gradient(circle, rgba(255, 218, 185, 0.1) 0%, transparent 70%);
+    animation: pulse 15s ease-in-out infinite;
+}
+
+/* Plus Shapes */
+.shape-plus {
+    width: 200px;
+    height: 200px;
+}
+
+.shape-plus::before,
+.shape-plus::after {
+    content: '';
+    position: absolute;
+    background: var(--accent-color);
+}
+
+.shape-plus::before {
+    width: 100%;
+    height: 4px;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+}
+
+.shape-plus::after {
+    width: 4px;
+    height: 100%;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+}
+
+.shape-plus.shape-2 {
+    top: 50%;
+    left: -100px;
+    animation: rotate-slow 20s linear infinite;
+}
+
+.shape-plus.shape-4 {
+    top: 100px;
+    right: 10%;
+    width: 150px;
+    height: 150px;
+    animation: float 18s ease-in-out infinite;
+}
+
+.shape-plus.shape-4::before,
+.shape-plus.shape-4::after {
+    background: var(--peach-color);
+}
+
+.shape-plus.shape-6 {
+    bottom: 10%;
+    left: 5%;
+    width: 180px;
+    height: 180px;
+    animation: rotate-slow 25s linear infinite reverse;
+}
+
+.shape-plus.shape-8 {
+    top: 20%;
+    right: -90px;
+    width: 160px;
+    height: 160px;
+    animation: pulse 12s ease-in-out infinite;
+}
+
+.shape-plus.shape-8::before,
+.shape-plus.shape-8::after {
+    background: var(--peach-color);
+}
+
+/* Shape Animations */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-30px) rotate(5deg);
+    }
+}
+
+@keyframes rotate-slow {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.15;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 0.25;
+    }
+}
+
+/* Split Character Animation */
+.split-chars {
+    display: inline-block;
+    font-weight: 800 !important;
+    letter-spacing: -2px;
+}
+
+.split-chars[data-splitting] {
+    overflow: hidden;
+}
+
+/* Enhanced Title Styles */
+.section-title-bold {
+    font-weight: 800 !important;
+    letter-spacing: -3px;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+    background: none !important;
+    padding: 0 !important;
+}
+
+.section-title-bold::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 80px;
+    height: 4px;
+    background: var(--accent-color);
+    animation: slide-in 1s ease-out forwards;
+    animation-delay: 0.5s;
+    opacity: 0;
+}
+
+@keyframes slide-in {
+    to {
+        opacity: 1;
+        width: 120px;
+    }
+}
+
+/* Scroll-based parallax for shapes */
+@media (prefers-reduced-motion: no-preference) {
+
+    .shape-circle,
+    .shape-plus {
+        transition: transform 0.1s ease-out;
+    }
+}
+
+/* Remove gradient backgrounds from section titles */
+.lookbook-header h2,
+.section-title-center h2 {
+    background: none !important;
+    padding: 0 !important;
+}
+
+/* Modern Footer Styles */
+.footer {
+    padding: 120px 60px 0;
+    background: var(--bg-dark);
+    color: var(--peach-color);
+    position: relative;
+    overflow: hidden;
+    margin: 0 !important;
+    width: 100%;
+    margin-top: auto;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 80px;
+    padding-bottom: 80px;
+    margin-bottom: 0;
+}
+
+.footer-brand {
+    font-family: var(--font-serif);
+    font-size: 120px !important;
+    margin-bottom: 30px;
+    line-height: 0.9;
+    font-weight: 400;
+    letter-spacing: -4px;
+}
+
+.brand-col p {
+    font-size: 15px;
+    opacity: 0.7;
+    letter-spacing: 0.5px;
+    line-height: 1.8;
+    max-width: 400px;
+}
+
+.footer-col h4 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    opacity: 0.5;
+    font-weight: 700;
+}
+
+.footer-col a {
+    display: block;
+    color: var(--peach-color);
+    text-decoration: none;
+    margin-bottom: 16px;
+    font-size: 15px;
+    opacity: 0.8;
+    transition: all 0.3s;
+    position: relative;
+    padding-left: 0;
+}
+
+.footer-col a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent-color);
+    transition: width 0.3s;
+}
+
+.footer-col a:hover {
+    opacity: 1;
+    color: var(--accent-color);
+    padding-left: 15px;
+}
+
+.footer-col a:hover::before {
+    width: 100%;
+}
+
+.footer-bottom {
+    padding-top: 40px;
+    padding-bottom: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    opacity: 0.5;
+    letter-spacing: 1px;
+}
+
+.socials {
+    display: flex;
+    gap: 30px;
+}
+
+.socials a {
+    color: var(--peach-color);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.socials a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent-color);
+    transition: width 0.3s;
+}
+
+.socials a:hover {
+    color: var(--accent-color);
+}
+
+.socials a:hover::after {
+    width: 100%;
+}
+
+/* --- New Hover Effects for Text Sections --- */
+
+/* Manifesto Hover */
+.manifesto-content p {
+    transition: color 0.5s ease, transform 0.5s ease;
+    cursor: default;
+}
+
+.manifesto-content:hover p {
+    color: var(--text-color);
+    text-shadow: 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+/* Material Items Hover */
+.mat-item {
+    padding: 20px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.mat-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-medium);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: -1;
+    opacity: 0.1;
+}
+
+.mat-item:hover {
+    padding-left: 30px;
+    border-color: var(--accent-color);
+}
+
+.mat-item:hover::before {
+    transform: scaleX(1);
+}
+
+.mat-item:hover h4 {
+    color: var(--accent-color);
+}
+
+/* Process Steps Hover */
+.process-step {
+    padding: 40px;
+    border: 1px solid transparent;
+    transition: all 0.4s ease;
+    cursor: default;
+}
+
+.process-step:hover {
+    background: #fff;
+    border-color: rgba(212, 175, 55, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transform: translateY(-10px);
+}
+
+.process-step .step-num {
+    transition: transform 0.4s ease, color 0.4s ease;
+}
+
+.process-step:hover .step-num {
+    transform: scale(1.2);
+    color: var(--accent-color);
+}
+
+/* Detail Items Hover */
+.detail-item {
+    padding: 30px;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.detail-item:hover {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+.detail-icon {
+    display: inline-block;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.detail-item:hover .detail-icon {
+    transform: rotate(180deg) scale(1.2);
+    color: var(--accent-color);
+}
+
+/* Press Items Hover */
+.press-item {
+    padding: 40px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.4s ease;
+    cursor: default;
+    background: transparent;
+}
+
+.press-item:hover {
+    background: #fff;
+    border-color: var(--accent-color);
+    transform: scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+}
+
+.press-item h3 {
+    transition: letter-spacing 0.3s ease;
+}
+
+.press-item:hover h3 {
+    letter-spacing: 2px;
+    color: var(--accent-color);
+}
